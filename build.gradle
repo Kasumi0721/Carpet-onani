@@ -1,0 +1,10 @@
+plugins {
+    id "net.fabricmc.fabric-loom" version "${loom_version}" apply false
+}
+
+subprojects {
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = "UTF-8"
+        options.release = 25
+    }
+}

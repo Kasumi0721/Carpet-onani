@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "carpet-onani",
+  "version": "${version}",
+  "name": "Carpet OnaniAddon",
+  "description": "Carpet addon with armor hiding and a legit spectator toggle.",
+  "authors": [
+    "Onani"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "onani.OnaniAddon"
+    ]
+  },
+  "mixins": [
+    "onani.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": ">=${minecraft}",
+    "carpet": ">=${minecraft}"
+  }
+}

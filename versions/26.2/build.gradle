@@ -1,0 +1,28 @@
+plugins {
+    id "net.fabricmc.fabric-loom"
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = "Carpet-Onani-26.2"
+}
+
+def shared = rootProject.file("src/main")
+sourceSets.main.java.srcDirs = [new File(shared, "java")]
+sourceSets.main.resources.srcDirs = [new File(shared, "resources")]
+
+dependencies {
+    minecraft "com.mojang:minecraft:26.2"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation files(rootProject.file("libs/fabric-carpet-26.2+v260616.jar"))
+}
+
+processResources {
+    inputs.property "version", project.version
+    inputs.property "minecraft", "26.2"
+    filesMatching("fabric.mod.json") {
+        expand version: project.version, minecraft: "26.2"
+    }
+}
